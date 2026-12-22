@@ -1,0 +1,48 @@
+name: CI
+on:
+  push: { branches: [main], tags: ["v*"] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  compiler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/host.py
+      - uses: arduino/arduino-lint-action@v2
+        with: { compliance: strict, library-manager: submit }
+  boards:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { core: "arduino:avr", boards: "arduino:avr:uno=uno arduino:avr:nano=nano arduino:avr:mega=mega arduino:avr:leonardo=leonardo" }
+          - { core: "esp8266:esp8266", boards: "esp8266:esp8266:d1_mini=esp8266" }
+          - { core: "esp32:esp32", boards: "esp32:esp32:esp32=esp32" }
+          - { core: "esp32:esp32", boards: "esp32:esp32:esp32s2=esp32s2 esp32:esp32:esp32s3=esp32s3" }
+          - { core: "esp32:esp32", boards: "esp32:esp32:esp32c3=esp32c3" }
+          - { core: "esp32:esp32", boards: "esp32:esp32:esp32c6=esp32c6 esp32:esp32:esp32h2=esp32h2" }
+    name: ${{ matrix.boards }}
+    runs-on: ubuntu-latest
+    env:
+      ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://espressif.github.io/arduino-esp32/package_esp32_index.json https://arduino.esp8266.com/stable/package_esp8266com_index.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - run: arduino-cli core update-index && arduino-cli core install ${{ matrix.core }} && arduino-cli core list
+      - run: |
+          bad=0
+          for b in ${{ matrix.boards }}; do echo "== $b"; bash tests/board.sh "${b%=*}" "${b#*=}" || bad=1; done
+          exit $bad
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [compiler, boards]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git archive --prefix=WrongPin/ -o WrongPin.zip HEAD library.properties keywords.txt src examples README.md LICENSE
+          sha256sum WrongPin.zip > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" WrongPin.zip SHA256SUMS --title "$GITHUB_REF_NAME" --notes "$(awk '/^## /{n++} n==1 && !/^## /' CHANGELOG.md)"

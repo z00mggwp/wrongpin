@@ -1,0 +1,11 @@
+{
+  "name": "WrongPin",
+  "version": "0.1.0",
+  "description": "Tells you while compiling that a pin cannot do what you want, and why. For ESP32, ESP8266 and Arduino.",
+  "keywords": ["gpio", "pins", "esp32", "esp8266", "strapping", "compile-time"],
+  "repository": { "type": "git", "url": "https://github.com/z00mggwp/wrongpin.git" },
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": ["espressif32", "espressif8266", "atmelavr"],
+  "headers": "WrongPin.h"
+}
