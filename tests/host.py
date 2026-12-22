@@ -28,6 +28,7 @@ CASES = [
     ("esp32", "PIN_FOR_ANALOG_WITH_WIFI(LED)", 4, "while Wi-Fi is on"),
     ("esp32", "PIN_FOR_ANALOG_WITH_WIFI(LED)", 34, GOOD),
     ("esp32 -DWiFi_h", "PIN_FOR_ANALOG(LED)", 4, "and you use WiFi.h"),
+    ("esp32 -DWiFiMode_t=1", "PIN_FOR_ANALOG(LED)", 4, "and you use WiFi.h"),
     ("esp32", "PIN_FOR_OUTPUT(LED)", 16, GOOD),
     ("esp32 -DBOARD_HAS_PSRAM", "PIN_FOR_OUTPUT(LED)", 16, "wired to the memory"),
     ("esp32", "PIN_FOR_TOUCH(LED)", 5, "touchRead() does not work"),

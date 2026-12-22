@@ -148,7 +148,7 @@ template <class... More> constexpr bool notIn(int a, int b, More... more) { retu
 template <class... More> constexpr bool different(int a, More... more) { return notIn(a, more...) && different(more...); }
 
 // Was WiFi.h included before this file? Then every analog pin is checked for it.
-#ifdef WiFi_h
+#if defined(WiFi_h) || defined(WiFiMode_t)  // core 2, core 3 and newer
 constexpr bool WP_WIFI = true;
 #else
 constexpr bool WP_WIFI = false;

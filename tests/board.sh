@@ -16,7 +16,7 @@ case $core in
   esp32*) python3 tests/agree.py "$core" "$T/Agree"; good "$T/Agree" ;;
 esac
 case $core in
-  esp32) wrong 34 "PIN_FOR_OUTPUT(MY_PIN)" "can only read"; wrong 4 "PIN_FOR_ANALOG(MY_PIN)" "you use WiFi.h" "#include <WiFi.h>" ;;
+  esp32) printf "#include <WiFi.h>\n#include <WrongPin.h>\nPIN_FOR_ANALOG(34);\nvoid setup() {}\nvoid loop() {}\n" > "$T/Wifi.ino"; mkdir -p "$T/Wifi"; mv "$T/Wifi.ino" "$T/Wifi"; good "$T/Wifi"; wrong 34 "PIN_FOR_OUTPUT(MY_PIN)" "can only read"; wrong 4 "PIN_FOR_ANALOG(MY_PIN)" "you use WiFi.h" "#include <WiFi.h>" ;;
   esp8266) wrong D0 "PIN_FOR_BUTTON(MY_PIN)" "no pull-up" ;;
   uno) wrong 1 "PIN_FOR_OUTPUT(MY_PIN)" "serial port"; wrong 4 "PIN_FOR_PWM(MY_PIN)" "no PWM"; wrong 7 "PIN_FOR_INTERRUPT(MY_PIN)" "attachInterrupt"; wrong 20 "PIN_FOR_OUTPUT(MY_PIN)" "has no pin"; wrong 5 "PIN_FOR_ANALOG(MY_PIN)" "cannot measure" ;;
   nano) wrong A6 "PIN_FOR_BUTTON(MY_PIN)" "can only measure" ;;
