@@ -22,66 +22,66 @@ constexpr Set range(int a, int b) { return a > b ? 0 : pin(a) | range(a + 1, b);
 
 #if defined(CONFIG_IDF_TARGET_ESP32)
 #define WRONGPIN_CHIP "the ESP32"
-constexpr Set EXISTS = range(0, 19) | range(21, 23) | range(25, 27) | range(32, 39);
+constexpr Set WP_EXISTS = range(0, 19) | range(21, 23) | range(25, 27) | range(32, 39);
 #ifdef BOARD_HAS_PSRAM
-constexpr Set FLASH = range(6, 11) | pin(16) | pin(17);
+constexpr Set WP_FLASH = range(6, 11) | pin(16) | pin(17);
 #else
-constexpr Set FLASH = range(6, 11);
+constexpr Set WP_FLASH = range(6, 11);
 #endif
-constexpr Set INPUT_ONLY = range(34, 39), NO_PULLUP = range(34, 39);
-constexpr Set ANALOG = range(32, 39), ANALOG_NO_WIFI = pin(0) | pin(2) | pin(4) | range(12, 15) | range(25, 27);
-constexpr Set TOUCH = pin(0) | pin(2) | pin(4) | range(12, 15) | pin(27) | pin(32) | pin(33);
-constexpr Set WAKEUP = pin(0) | pin(2) | pin(4) | range(12, 15) | range(25, 27) | range(32, 39);
-constexpr Set BOOT = pin(0) | pin(2) | pin(12), SERIAL_PINS = pin(1) | pin(3), USB = 0;
-constexpr Set LOUD = pin(0) | pin(1) | pin(3) | pin(5) | pin(14) | pin(15);
+constexpr Set WP_INPUT_ONLY = range(34, 39), WP_NO_PULLUP = range(34, 39);
+constexpr Set WP_ANALOG = range(32, 39), WP_ANALOG_NO_WIFI = pin(0) | pin(2) | pin(4) | range(12, 15) | range(25, 27);
+constexpr Set WP_TOUCH = pin(0) | pin(2) | pin(4) | range(12, 15) | pin(27) | pin(32) | pin(33);
+constexpr Set WP_WAKEUP = pin(0) | pin(2) | pin(4) | range(12, 15) | range(25, 27) | range(32, 39);
+constexpr Set WP_BOOT = pin(0) | pin(2) | pin(12), WP_SERIAL_PINS = pin(1) | pin(3), WP_USB = 0;
+constexpr Set WP_LOUD = pin(0) | pin(1) | pin(3) | pin(5) | pin(14) | pin(15);
 #define WRONGPIN_LOUD 1
 
 #elif defined(CONFIG_IDF_TARGET_ESP32S2)
 #define WRONGPIN_CHIP "the ESP32-S2"
-constexpr Set EXISTS = range(0, 21) | range(26, 46), FLASH = range(26, 32);
-constexpr Set INPUT_ONLY = pin(46), NO_PULLUP = pin(46);
-constexpr Set ANALOG = range(1, 10), ANALOG_NO_WIFI = range(11, 20);
-constexpr Set TOUCH = range(1, 14), WAKEUP = range(0, 21);
-constexpr Set BOOT = pin(0) | pin(45) | pin(46), SERIAL_PINS = pin(43) | pin(44), USB = pin(19) | pin(20), LOUD = 0;
+constexpr Set WP_EXISTS = range(0, 21) | range(26, 46), WP_FLASH = range(26, 32);
+constexpr Set WP_INPUT_ONLY = pin(46), WP_NO_PULLUP = pin(46);
+constexpr Set WP_ANALOG = range(1, 10), WP_ANALOG_NO_WIFI = range(11, 20);
+constexpr Set WP_TOUCH = range(1, 14), WP_WAKEUP = range(0, 21);
+constexpr Set WP_BOOT = pin(0) | pin(45) | pin(46), WP_SERIAL_PINS = pin(43) | pin(44), WP_USB = pin(19) | pin(20), WP_LOUD = 0;
 
 #elif defined(CONFIG_IDF_TARGET_ESP32S3)
 #define WRONGPIN_CHIP "the ESP32-S3"
-constexpr Set EXISTS = range(0, 21) | range(26, 48);
+constexpr Set WP_EXISTS = range(0, 21) | range(26, 48);
 #if defined(CONFIG_SPIRAM_MODE_OCT) || defined(CONFIG_ESPTOOLPY_OCT_FLASH)
-constexpr Set FLASH = range(26, 37);
+constexpr Set WP_FLASH = range(26, 37);
 #else
-constexpr Set FLASH = range(26, 32);
+constexpr Set WP_FLASH = range(26, 32);
 #endif
-constexpr Set INPUT_ONLY = 0, NO_PULLUP = 0;
-constexpr Set ANALOG = range(1, 10), ANALOG_NO_WIFI = range(11, 20);
-constexpr Set TOUCH = range(1, 14), WAKEUP = range(0, 21);
-constexpr Set BOOT = pin(0) | pin(45) | pin(46), SERIAL_PINS = pin(43) | pin(44), USB = pin(19) | pin(20), LOUD = 0;
+constexpr Set WP_INPUT_ONLY = 0, WP_NO_PULLUP = 0;
+constexpr Set WP_ANALOG = range(1, 10), WP_ANALOG_NO_WIFI = range(11, 20);
+constexpr Set WP_TOUCH = range(1, 14), WP_WAKEUP = range(0, 21);
+constexpr Set WP_BOOT = pin(0) | pin(45) | pin(46), WP_SERIAL_PINS = pin(43) | pin(44), WP_USB = pin(19) | pin(20), WP_LOUD = 0;
 
 #elif defined(CONFIG_IDF_TARGET_ESP32C3)
 #define WRONGPIN_CHIP "the ESP32-C3"
-constexpr Set EXISTS = range(0, 21), FLASH = range(12, 17), INPUT_ONLY = 0, NO_PULLUP = 0;
-constexpr Set ANALOG = range(0, 4), ANALOG_NO_WIFI = pin(5), TOUCH = 0, WAKEUP = range(0, 5);
-constexpr Set BOOT = pin(2) | pin(8) | pin(9), SERIAL_PINS = pin(20) | pin(21), USB = pin(18) | pin(19), LOUD = 0;
+constexpr Set WP_EXISTS = range(0, 21), WP_FLASH = range(12, 17), WP_INPUT_ONLY = 0, WP_NO_PULLUP = 0;
+constexpr Set WP_ANALOG = range(0, 4), WP_ANALOG_NO_WIFI = pin(5), WP_TOUCH = 0, WP_WAKEUP = range(0, 5);
+constexpr Set WP_BOOT = pin(2) | pin(8) | pin(9), WP_SERIAL_PINS = pin(20) | pin(21), WP_USB = pin(18) | pin(19), WP_LOUD = 0;
 
 #elif defined(CONFIG_IDF_TARGET_ESP32C6)
 #define WRONGPIN_CHIP "the ESP32-C6"
-constexpr Set EXISTS = range(0, 30), FLASH = range(24, 30), INPUT_ONLY = 0, NO_PULLUP = 0;
-constexpr Set ANALOG = range(0, 6), ANALOG_NO_WIFI = 0, TOUCH = 0, WAKEUP = range(0, 7);
-constexpr Set BOOT = pin(8) | pin(9), SERIAL_PINS = pin(16) | pin(17), USB = pin(12) | pin(13), LOUD = 0;
+constexpr Set WP_EXISTS = range(0, 30), WP_FLASH = range(24, 30), WP_INPUT_ONLY = 0, WP_NO_PULLUP = 0;
+constexpr Set WP_ANALOG = range(0, 6), WP_ANALOG_NO_WIFI = 0, WP_TOUCH = 0, WP_WAKEUP = range(0, 7);
+constexpr Set WP_BOOT = pin(8) | pin(9), WP_SERIAL_PINS = pin(16) | pin(17), WP_USB = pin(12) | pin(13), WP_LOUD = 0;
 
 #elif defined(CONFIG_IDF_TARGET_ESP32H2)
 #define WRONGPIN_CHIP "the ESP32-H2"
-constexpr Set EXISTS = range(0, 27), FLASH = range(15, 21), INPUT_ONLY = 0, NO_PULLUP = 0;
-constexpr Set ANALOG = range(1, 5), ANALOG_NO_WIFI = 0, TOUCH = 0, WAKEUP = range(7, 14);
-constexpr Set BOOT = pin(8) | pin(9), SERIAL_PINS = pin(23) | pin(24), USB = pin(26) | pin(27), LOUD = 0;
+constexpr Set WP_EXISTS = range(0, 27), WP_FLASH = range(15, 21), WP_INPUT_ONLY = 0, WP_NO_PULLUP = 0;
+constexpr Set WP_ANALOG = range(1, 5), WP_ANALOG_NO_WIFI = 0, WP_TOUCH = 0, WP_WAKEUP = range(7, 14);
+constexpr Set WP_BOOT = pin(8) | pin(9), WP_SERIAL_PINS = pin(23) | pin(24), WP_USB = pin(26) | pin(27), WP_LOUD = 0;
 
 #elif defined(ARDUINO_ARCH_ESP8266) || defined(ESP8266)
 #define WRONGPIN_CHIP "the ESP8266"
 // 17 is A0, which can only measure
-constexpr Set EXISTS = range(0, 17), FLASH = range(6, 11), INPUT_ONLY = 0, NO_PULLUP = pin(16);
-constexpr Set ANALOG = pin(17), ANALOG_NO_WIFI = 0, TOUCH = 0, WAKEUP = pin(16);
-constexpr Set BOOT = pin(0) | pin(2) | pin(15), SERIAL_PINS = pin(1) | pin(3), USB = 0;
-constexpr Set LOUD = range(0, 3) | range(12, 16);
+constexpr Set WP_EXISTS = range(0, 17), WP_FLASH = range(6, 11), WP_INPUT_ONLY = 0, WP_NO_PULLUP = pin(16);
+constexpr Set WP_ANALOG = pin(17), WP_ANALOG_NO_WIFI = 0, WP_TOUCH = 0, WP_WAKEUP = pin(16);
+constexpr Set WP_BOOT = pin(0) | pin(2) | pin(15), WP_SERIAL_PINS = pin(1) | pin(3), WP_USB = 0;
+constexpr Set WP_LOUD = range(0, 3) | range(12, 16);
 #define WRONGPIN_LOUD 1
 constexpr bool analogOnly(int p) { return p == 17; }
 constexpr bool interrupt(int p) { return p != 16; }
@@ -123,18 +123,18 @@ constexpr bool usb(int) { return false; }
 constexpr bool loud(int) { return false; }
 #elif !defined(WRONGPIN_UNKNOWN)
 constexpr bool in(Set s, int p) { return (s & pin(p)) != 0; }
-constexpr bool exists(int p) { return in(EXISTS, p); }
-constexpr bool flash(int p) { return in(FLASH, p); }
-constexpr bool inputOnly(int p) { return in(INPUT_ONLY, p); }
-constexpr bool pullup(int p) { return !in(NO_PULLUP, p); }
-constexpr bool analog(int p) { return in(ANALOG | ANALOG_NO_WIFI, p); }
-constexpr bool analogNoWifi(int p) { return in(ANALOG_NO_WIFI, p); }
-constexpr bool touch(int p) { return in(TOUCH, p); }
-constexpr bool wakeup(int p) { return in(WAKEUP, p); }
-constexpr bool boot(int p) { return in(BOOT, p); }
-constexpr bool serial(int p) { return in(SERIAL_PINS, p); }
-constexpr bool usb(int p) { return in(USB, p); }
-constexpr bool loud(int p) { return in(LOUD, p); }
+constexpr bool exists(int p) { return in(WP_EXISTS, p); }
+constexpr bool flash(int p) { return in(WP_FLASH, p); }
+constexpr bool inputOnly(int p) { return in(WP_INPUT_ONLY, p); }
+constexpr bool pullup(int p) { return !in(WP_NO_PULLUP, p); }
+constexpr bool analog(int p) { return in(WP_ANALOG | WP_ANALOG_NO_WIFI, p); }
+constexpr bool analogNoWifi(int p) { return in(WP_ANALOG_NO_WIFI, p); }
+constexpr bool touch(int p) { return in(WP_TOUCH, p); }
+constexpr bool wakeup(int p) { return in(WP_WAKEUP, p); }
+constexpr bool boot(int p) { return in(WP_BOOT, p); }
+constexpr bool serial(int p) { return in(WP_SERIAL_PINS, p); }
+constexpr bool usb(int p) { return in(WP_USB, p); }
+constexpr bool loud(int p) { return in(WP_LOUD, p); }
 constexpr bool pwm(int) { return true; }
 #ifndef WRONGPIN_OWN
 constexpr bool analogOnly(int) { return false; }
@@ -149,9 +149,9 @@ template <class... More> constexpr bool different(int a, More... more) { return 
 
 // Was WiFi.h included before this file? Then every analog pin is checked for it.
 #ifdef WiFi_h
-constexpr bool WIFI = true;
+constexpr bool WP_WIFI = true;
 #else
-constexpr bool WIFI = false;
+constexpr bool WP_WIFI = false;
 #endif
 
 }  // namespace wrongpin
@@ -212,14 +212,14 @@ constexpr bool WIFI = false;
   static_assert(!wrongpin::analogNoWifi(p), #p ": this pin cannot measure while Wi-Fi is on.")
 #define PIN_FOR_ANALOG(p) \
   WRONGPIN_MEASURE(p, #p); \
-  static_assert(!wrongpin::WIFI || !wrongpin::analogNoWifi(p), #p ": this pin cannot measure while Wi-Fi is on, and you use WiFi.h.")
+  static_assert(!wrongpin::WP_WIFI || !wrongpin::analogNoWifi(p), #p ": this pin cannot measure while Wi-Fi is on, and you use WiFi.h.")
 // analogWrite()
 #define PIN_FOR_PWM(p) \
-  PIN_FOR_OUTPUT(p); \
+  WRONGPIN_OUT(p, #p); WRONGPIN_FREE(p, #p, "PIN_FOR_OUTPUT_ANYWAY"); \
   static_assert(!wrongpin::exists(p) || wrongpin::analogOnly(p) || wrongpin::pwm(p), #p ": this pin has no PWM. analogWrite() only switches it on or off. Take a pin with a ~ on the board.")
 // attachInterrupt()
 #define PIN_FOR_INTERRUPT(p) \
-  PIN_FOR_INPUT(p); \
+  WRONGPIN_DIGITAL(p, #p); WRONGPIN_FREE(p, #p, "PIN_FOR_INPUT_ANYWAY"); WRONGPIN_BOOTS(p, #p, "PIN_FOR_INPUT_ANYWAY"); \
   static_assert(!wrongpin::exists(p) || wrongpin::analogOnly(p) || wrongpin::interrupt(p), #p ": attachInterrupt() does not work with this pin.")
 // touchRead()
 #define PIN_FOR_TOUCH(p) \
@@ -232,10 +232,10 @@ constexpr bool WIFI = false;
 // Something that must not twitch while the board starts
 #ifdef WRONGPIN_LOUD
 #define PIN_FOR_RELAY(p) \
-  PIN_FOR_OUTPUT(p); \
+  WRONGPIN_OUT(p, #p); WRONGPIN_FREE(p, #p, "PIN_FOR_OUTPUT_ANYWAY"); \
   static_assert(!wrongpin::loud(p), #p ": this pin is HIGH for a moment while the board starts. A relay or motor here switches on by itself.")
 #else
-#define PIN_FOR_RELAY(p) PIN_FOR_OUTPUT(p)
+#define PIN_FOR_RELAY(p) WRONGPIN_OUT(p, #p); WRONGPIN_FREE(p, #p, "PIN_FOR_OUTPUT_ANYWAY")
 #endif
 
 #endif

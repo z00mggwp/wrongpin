@@ -4,6 +4,8 @@ import concurrent.futures as cf, re, subprocess, sys
 CHIPS = {"esp32": "CONFIG_IDF_TARGET_ESP32", "s2": "CONFIG_IDF_TARGET_ESP32S2", "s3": "CONFIG_IDF_TARGET_ESP32S3",
          "c3": "CONFIG_IDF_TARGET_ESP32C3", "c6": "CONFIG_IDF_TARGET_ESP32C6", "h2": "CONFIG_IDF_TARGET_ESP32H2", "8266": "ESP8266"}
 GOOD = None
+# Names that the cores define as macros
+CORE = ["-DANALOG=0xC0", "-DOUTPUT=3", "-DINPUT=1", "-DTOUCH=1", "-DUSB=1", "-DBOOT=1"]
 # chip, line, a part of the message (GOOD: it compiles)
 CASES = [
     ("esp32", "PIN_FOR_OUTPUT(LED)", 34, "LED: this pin can only read"),
@@ -66,7 +68,7 @@ def one(job):
     name, *more = chip.split()
     head = f"#define LED {number}\n" if how else f"const int LED = {number};\n"
     code = f'#include "WrongPin.h"\n{head}{line};\nint main() {{ {line}; }}\n'
-    r = subprocess.run(["g++", f"-std={std}", "-fsyntax-only", "-Isrc", "-Wall", "-Wextra", f"-D{CHIPS[name]}", *more, "-x", "c++", "-"],
+    r = subprocess.run(["g++", f"-std={std}", "-fsyntax-only", "-Isrc", "-Wall", "-Wextra", f"-D{CHIPS[name]}", *CORE, *more, "-x", "c++", "-"],
                        input=code, capture_output=True, text=True)
     said = re.findall(r"static assertion failed: (.*)", r.stderr)
     errors = r.stderr.count("error:")
