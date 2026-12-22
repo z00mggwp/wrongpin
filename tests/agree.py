@@ -7,6 +7,8 @@ out = ["#include <WrongPin.h>", '#include "soc/soc_caps.h"', '#include "soc/adc_
 if rtc:
     out += ['#include "soc/rtc_io_channel.h"', "#if __has_include(<hal/touch_sensor_channel.h>)  // since core 4", "#include <hal/touch_sensor_channel.h>",
             "#else", "#include <soc/touch_sensor_channel.h>", "#endif"]
+elif chip == "esp32h2":
+    out.append('#include "soc/rtc_io_channel.h"')
 else:
     out += ["#ifdef SOC_GPIO_HP_PERIPH_PD_SLEEP_WAKEABLE_MASK  // since core 4", "#define WAKES SOC_GPIO_HP_PERIPH_PD_SLEEP_WAKEABLE_MASK",
             "#else", "#define WAKES SOC_GPIO_DEEP_SLEEP_WAKE_VALID_GPIO_MASK", "#endif"]
@@ -25,7 +27,9 @@ for p in range(64):
         out.append(f'SAME(wrongpin::exists({p}) && !wrongpin::inputOnly({p}), HAS(SOC_GPIO_VALID_OUTPUT_GPIO_MASK, {p}), "output {p}");')
     defined(p, [f"ADC1_GPIO{p}_CHANNEL"], f"wrongpin::analog({p}) && !wrongpin::analogNoWifi({p})", "adc1")
     defined(p, [f"ADC2_GPIO{p}_CHANNEL"], f"wrongpin::analogNoWifi({p})", "adc2")
-    if rtc:
+    if chip == "esp32h2":
+        defined(p, [f"RTCIO_GPIO{p}_CHANNEL"], f"wrongpin::wakeup({p})", "wakeup")
+    elif rtc:
         defined(p, [f"TOUCH_PAD_GPIO{p}_CHANNEL"], f"wrongpin::touch({p})", "touch")
         defined(p, [f"RTCIO_GPIO{p}_CHANNEL"], f"wrongpin::wakeup({p})", "wakeup")
     else:
