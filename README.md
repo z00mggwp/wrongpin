@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # WrongPin
 
 **Your ESP32 does not start with the button connected? The sensor reads nonsense as soon as Wi-Fi is on? The relay clicks at every reset? Wrong pin.**
